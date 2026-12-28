@@ -17,8 +17,7 @@ let vistaForzada = null; // 'inicio' | 'sobre-mi' | 'proyectos' | 'cv' | null
 
 function sincronizarAlturaScroll() {
   if (!scrollTrack) return;
-  const tramos = Math.max(1, vistasLista.length - 1);
-  scrollTrack.style.height = `${tramos * window.innerHeight}px`;
+  scrollTrack.style.height = `${vistasLista.length * window.innerHeight}px`;
 }
 
 function getDestinoScroll(nombre) {
@@ -55,12 +54,14 @@ function actualizarVistas() {
 
   const y = window.scrollY;
   const vh = window.innerHeight;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+  const progreso = y / maxScroll;
 
-  if (y >= vh * 2.1) {
+  if (progreso >= 0.78) {
     aplicarEstadoVista('cv');
-  } else if (y >= vh * 1.2) {
+  } else if (progreso >= 0.48) {
     aplicarEstadoVista('proyectos');
-  } else if (y >= vh * 0.35) {
+  } else if (progreso >= 0.18) {
     aplicarEstadoVista('sobre-mi');
   } else {
     aplicarEstadoVista('inicio');
