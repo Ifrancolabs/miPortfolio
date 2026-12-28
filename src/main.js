@@ -3,15 +3,36 @@ import './style.css'
 const vistaInicio = document.getElementById('vista-inicio');
 const vistaSobreMi = document.getElementById('vista-sobre-mi');
 const vistaProyectos = document.getElementById('vista-proyectos');
+const vistaCv = document.getElementById('vista-cv');
+
+const vistasLista = [vistaInicio, vistaSobreMi, vistaProyectos, vistaCv].filter(Boolean);
+const scrollTrack = document.getElementById('scroll-track');
 
 const btnInicio = document.getElementById('btn-inicio');
 const btnSobreMi = document.getElementById('btn-sobre-mi');
 const btnProyectos = document.getElementById('btn-proyectos');
-
-const vistaCv = document.getElementById('vista-cv');
 const btnCv = document.getElementById('btn-cv');
 
 let vistaForzada = null; // 'inicio' | 'sobre-mi' | 'proyectos' | 'cv' | null
+
+function sincronizarAlturaScroll() {
+  if (!scrollTrack) return;
+  const tramos = Math.max(1, vistasLista.length - 1);
+  scrollTrack.style.height = `${tramos * window.innerHeight}px`;
+}
+
+function getDestinoScroll(nombre) {
+  const vh = window.innerHeight;
+  const indices = {
+    inicio: 0,
+    'sobre-mi': 1,
+    proyectos: 2,
+    cv: 3,
+  };
+  const idx = indices[nombre] ?? 0;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
+  return Math.min(maxScroll, idx * vh * 0.85);
+}
 
 function aplicarEstadoVista(activa) {
   const vistas = {
@@ -33,44 +54,57 @@ function actualizarVistas() {
   if (vistaForzada) return;
 
   const y = window.scrollY;
-  if (y > 950) {
+  const vh = window.innerHeight;
+
+  if (y >= vh * 2.1) {
     aplicarEstadoVista('cv');
-  } else if (y > 500) {
+  } else if (y >= vh * 1.2) {
     aplicarEstadoVista('proyectos');
-  } else if (y > 80) {
+  } else if (y >= vh * 0.35) {
     aplicarEstadoVista('sobre-mi');
   } else {
     aplicarEstadoVista('inicio');
   }
 }
 
-function irAVista(nombre, destinoScroll) {
+function irAVista(nombre) {
   vistaForzada = nombre;
   aplicarEstadoVista(nombre);
-  window.scrollTo({ top: Math.max(0, destinoScroll), behavior: 'smooth' });
+  window.scrollTo({ top: getDestinoScroll(nombre), behavior: 'smooth' });
 
   window.setTimeout(() => {
     vistaForzada = null;
-  }, 600);
+  }, 650);
 }
+
+sincronizarAlturaScroll();
+window.addEventListener('resize', () => {
+  sincronizarAlturaScroll();
+  actualizarVistas();
+}, { passive: true });
 
 window.addEventListener('scroll', actualizarVistas, { passive: true });
 actualizarVistas();
 
-// Navegación suave desde los botones del nav
+// Navegación desde el nav
 btnInicio?.addEventListener('click', (e) => {
   e.preventDefault();
-  irAVista('inicio', 0);
+  irAVista('inicio');
 });
 
 btnSobreMi?.addEventListener('click', (e) => {
   e.preventDefault();
-  irAVista('sobre-mi', 250);
+  irAVista('sobre-mi');
 });
 
 btnProyectos?.addEventListener('click', (e) => {
   e.preventDefault();
-  irAVista('proyectos', 600);
+  irAVista('proyectos');
+});
+
+btnCv?.addEventListener('click', (e) => {
+  e.preventDefault();
+  irAVista('cv');
 });
 
 // Carga de proyectos desde GitHub
@@ -158,8 +192,3 @@ async function cargarProyectosGitHub() {
 }
 
 cargarProyectosGitHub();
-
-btnCv?.addEventListener('click', (e) => {
-  e.preventDefault();
-  irAVista('cv', document.documentElement.scrollHeight - window.innerHeight);
-});
