@@ -8,13 +8,17 @@ const btnInicio = document.getElementById('btn-inicio');
 const btnSobreMi = document.getElementById('btn-sobre-mi');
 const btnProyectos = document.getElementById('btn-proyectos');
 
-let vistaForzada = null; // 'inicio' | 'sobre-mi' | 'proyectos' | null
+const vistaCv = document.getElementById('vista-cv');
+const btnCv = document.getElementById('btn-cv');
+
+let vistaForzada = null; // 'inicio' | 'sobre-mi' | 'proyectos' | 'cv' | null
 
 function aplicarEstadoVista(activa) {
   const vistas = {
     inicio: vistaInicio,
     'sobre-mi': vistaSobreMi,
     proyectos: vistaProyectos,
+    cv: vistaCv,
   };
 
   Object.entries(vistas).forEach(([nombre, el]) => {
@@ -29,7 +33,9 @@ function actualizarVistas() {
   if (vistaForzada) return;
 
   const y = window.scrollY;
-  if (y > 200) {
+  if (y > 950) {
+    aplicarEstadoVista('cv');
+  } else if (y > 500) {
     aplicarEstadoVista('proyectos');
   } else if (y > 80) {
     aplicarEstadoVista('sobre-mi');
@@ -64,7 +70,7 @@ btnSobreMi?.addEventListener('click', (e) => {
 
 btnProyectos?.addEventListener('click', (e) => {
   e.preventDefault();
-  irAVista('proyectos', document.documentElement.scrollHeight - window.innerHeight);
+  irAVista('proyectos', 600);
 });
 
 // Carga de proyectos desde GitHub
@@ -152,3 +158,8 @@ async function cargarProyectosGitHub() {
 }
 
 cargarProyectosGitHub();
+
+btnCv?.addEventListener('click', (e) => {
+  e.preventDefault();
+  irAVista('cv', document.documentElement.scrollHeight - window.innerHeight);
+});
