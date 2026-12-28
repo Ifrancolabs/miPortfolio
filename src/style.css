@@ -64,18 +64,23 @@
 }
 
 .vista {
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
 }
 
 .vista-oculta {
   opacity: 0;
   transform: translateY(20px);
   pointer-events: none;
+  visibility: hidden;
+  z-index: 0;
 }
 
 .vista-visible {
   opacity: 1;
   transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  z-index: 1;
 }
 
 html {
