@@ -30,7 +30,7 @@ actualizarVistas();
 // Navegación suave desde los botones del nav
 btnSobreMi?.addEventListener('click', (e) => {
   e.preventDefault();
-  vistaSobreMi.scrollIntoView({ behavior: 'smooth' });
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
 });
 
 btnInicio?.addEventListener('click', (e) => {
