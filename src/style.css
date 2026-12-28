@@ -77,3 +77,25 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #3E5C76 #0D1321;
+}
+
+html::-webkit-scrollbar {
+  width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #0D1321;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #3E5C76;
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #748CAB;
+}
