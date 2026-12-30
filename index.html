@@ -10,138 +10,131 @@
 
 <body class="text-eggshell">
   <!-- Navegación -->
-  <nav class="sticky top-0 z-50 border-b border-slate-blue/30 bg-ink/80 backdrop-blur-md">
+  <nav class="fixed inset-x-0 top-0 z-50 border-b border-slate-blue/30 bg-ink/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-      <a href="#vista-inicio" class="text-lg font-bold tracking-tight text-eggshell" id="btn-inicio">
+      <a href="#vista-inicio" class="text-lg font-bold tracking-tight text-eggshell" data-nav="vista-inicio">
         /Ifrancolabs/<span class="text-denim">.</span>
       </a>
       <div class="flex gap-6 text-sm font-medium text-denim">
-        <a href="#vista-sobre-mi" class="transition hover:text-eggshell" id="btn-sobre-mi">Sobre mí</a>
-        <a href="#vista-proyectos" class="transition hover:text-eggshell" id="btn-proyectos">Proyectos</a>
-        <a href="#vista-contacto" class="transition hover:text-eggshell" id="btn-contacto">Contacto</a>
-        <a href="#vista-cv" class="transition hover:text-eggshell" id="btn-cv">CV</a>
+        <a href="#vista-sobre-mi" class="transition hover:text-eggshell" data-nav="vista-sobre-mi">Sobre mí</a>
+        <a href="#vista-proyectos" class="transition hover:text-eggshell" data-nav="vista-proyectos">Proyectos</a>
+        <a href="#vista-cv" class="transition hover:text-eggshell" data-nav="vista-cv">CV</a>
       </div>
     </div>
   </nav>
 
-  <!-- Halo decorativo -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-denim/15 blur-3xl"></div>
-  </div>
+  <main>
+    <!-- Vista Inicio -->
+    <section id="vista-inicio" class="section">
+      <div class="content px-6 pt-16 text-center">
+        <h1 class="animate-fade-up text-5xl font-extrabold tracking-tight text-eggshell sm:text-7xl lg:text-8xl">
+          FRANCO GIMENEZ
+        </h1>
 
-  <!-- Vista Inicio -->
-  <header id="vista-inicio"
-    class="vista vista-visible fixed inset-0 flex flex-col items-center justify-center px-6 pt-16 text-center">
-    <h1 class="animate-fade-up text-5xl font-extrabold tracking-tight text-eggshell sm:text-7xl lg:text-8xl">
-      MI PORTFOLIO
-    </h1>
+        <p class="animate-fade-up mt-4 text-xl font-bold tracking-widest text-denim [animation-delay:150ms] sm:text-2xl">
+          Desarrolador Full Stack
+        </p>
 
-    <p class="animate-fade-up mt-4 text-xl font-bold tracking-widest text-denim [animation-delay:150ms] sm:text-2xl">
-      GIMENEZ FRANCO
-    </p>
-
-    <div class="animate-fade-up mt-8 flex flex-wrap justify-center gap-3 [animation-delay:300ms]">
-      <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/in/franco-gimenez-2384692a6/" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
-        <svg class="h-5 w-5 fill-current" aria-hidden="true">
-          <use href="/sprite.svg#icon-linkedin"></use>
-        </svg>
-        LinkedIn
-      </a>
-
-      <!-- GitHub -->
-      <a href="https://github.com/Ifrancolabs" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
-        <svg class="h-5 w-5 fill-current" aria-hidden="true">
-          <use href="/sprite.svg#icon-github"></use>
-        </svg>
-        GitHub
-      </a>
-
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/frankogd_/" target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
-        <svg class="h-5 w-5 fill-current" aria-hidden="true">
-          <use href="/sprite.svg#icon-instagram"></use>
-        </svg>
-        Instagram
-      </a>
-    </div>
-  </header>
-
-  <!-- Vista Sobre mí -->
-  <section id="vista-sobre-mi"
-    class="vista vista-oculta fixed inset-0 mx-auto flex max-w-3xl flex-col items-center justify-center px-6 pt-16 text-center">
-    <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-7xl">
-      SOBRE MI
-    </h2>
-
-    <p class="mt-6 text-base leading-relaxed text-eggshell/80 sm:text-lg">
-      Estudiante de Ingeniería en Informática, con experiencia práctica en proyectos digitales. Me caracterizo por ser resolutivo, autodidacta y orientado a resultados. Busco un entorno dinámico donde pueda seguir creciendo técnicamente y sumar valor desde el primer día.
-    </p>
-  </section>
-
-  <!-- Vista Proyectos -->
-  <section id="vista-proyectos"
-    class="vista vista-oculta fixed inset-0 mx-auto flex max-w-5xl flex-col items-center justify-center px-6 pt-20 pb-10">
-    <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-6xl">
-      PROYECTOS
-    </h2>
-    <p class="mt-3 text-sm text-denim sm:text-base">
-      Repositorios cargados desde GitHub (@Ifrancolabs).
-    </p>
-
-    <div id="grid-proyectos" class="mt-8 grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <p class="col-span-full text-center text-sm text-denim">Cargando proyectos...</p>
-    </div>
-  </section>
-
-  <!-- Vista CV -->
-  <section id="vista-cv"
-    class="vista vista-oculta fixed inset-0 mx-auto flex max-w-3xl flex-col items-center justify-center px-6 pt-20 pb-10 text-center">
-    <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-6xl">
-      CURRÍCULUM
-    </h2>
-    <p class="mt-3 text-sm text-denim sm:text-base">
-      Franco David Gimenez · Ingeniería en Informática &amp; Desarrollo Web
-    </p>
-
-    <div class="mt-8 w-full rounded-2xl border border-slate-blue/40 bg-space/70 p-6 text-left backdrop-blur-sm sm:p-8">
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-denim">Stack &amp; Herramientas</h3>
-          <p class="mt-2 text-sm leading-relaxed text-eggshell/85">
-            C#, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Next.js, Vite, Node.js, Python, Supabase, Git.
-          </p>
-        </div>
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-denim">Formación &amp; Experiencia</h3>
-          <p class="mt-2 text-sm leading-relaxed text-eggshell/85">
-            Estudiante de Ingeniería en Informática (UNAJ), capacitación en Fundación Pescar y gestión de proyectos web y e-commerce.
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-slate-blue/30 pt-6">
-        <span class="text-xs text-denim">Formato PDF · Actualizado</span>
-        <div class="flex flex-wrap gap-3">
-          <a href="/cv-franco-gimenez.pdf" download="cv-franco-gimenez.pdf"
-            class="inline-flex items-center gap-2 rounded-lg border border-denim bg-slate-blue px-5 py-2.5 text-sm font-semibold text-eggshell transition duration-200 hover:-translate-y-0.5 hover:bg-denim hover:text-ink active:scale-95">
-            Descargar CV (PDF)
+        <div class="animate-fade-up mt-8 flex flex-wrap justify-center gap-3 [animation-delay:300ms]">
+          <a href="https://www.linkedin.com/in/franco-gimenez-2384692a6/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
+            <svg class="h-5 w-5 fill-current" aria-hidden="true">
+              <use href="/sprite.svg#icon-linkedin"></use>
+            </svg>
+            LinkedIn
           </a>
-          <a href="/cv-franco-gimenez.pdf" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:border-denim hover:bg-slate-blue">
-            Ver en pestaña ↗
+
+          <a href="https://github.com/Ifrancolabs" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
+            <svg class="h-5 w-5 fill-current" aria-hidden="true">
+              <use href="/sprite.svg#icon-github"></use>
+            </svg>
+            GitHub
+          </a>
+
+          <a href="https://www.instagram.com/frankogd_/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
+            <svg class="h-5 w-5 fill-current" aria-hidden="true">
+              <use href="/sprite.svg#icon-instagram"></use>
+            </svg>
+            Instagram
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- Vista Sobre mí -->
+    <section id="vista-sobre-mi" class="section">
+      <div class="content mx-auto max-w-3xl px-10 pt-16 text-center">
+        <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-7xl">
+          SOBRE MÍ
+        </h2>
 
-  <!-- Track controlado por main.js -->
-  <div id="scroll-track"></div>
+        <p class="mt-6 text-base leading-relaxed text-eggshell/80 sm:text-lg">
+          Estudiante de Ingeniería en Informática, con experiencia práctica en proyectos digitales. Me caracterizo por ser resolutivo, autodidacta y orientado a resultados. Busco un entorno dinámico donde pueda seguir creciendo técnicamente y sumar valor desde el primer día.
+        </p>
+      </div>
+    </section>
+
+    <!-- Vista Proyectos -->
+    <section id="vista-proyectos" class="section">
+      <div class="content mx-auto max-w-5xl px-6 pt-20 pb-8 text-center">
+        <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-6xl">
+          PROYECTOS
+        </h2>
+        <p class="mt-2 text-sm text-denim sm:text-base">
+          Repositorios cargados desde GitHub (@Ifrancolabs).
+        </p>
+
+        <div id="grid-proyectos" class="mt-6 grid w-full gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <p class="col-span-full text-center text-sm text-denim">Cargando proyectos...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vista CV -->
+    <section id="vista-cv" class="section">
+      <div class="content mx-auto max-w-3xl px-6 pt-20 pb-8 text-center">
+        <h2 class="text-4xl font-extrabold tracking-tight text-eggshell sm:text-6xl">
+          CURRÍCULUM
+        </h2>
+        <p class="mt-3 text-sm text-denim sm:text-base">
+          Franco David Gimenez · Ingeniería en Informática &amp; Desarrollo Web
+        </p>
+
+        <div class="mt-6 w-full rounded-2xl border border-slate-blue/40 bg-space/70 p-5 text-left backdrop-blur-sm sm:mt-8 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-denim">Stack &amp; Herramientas</h3>
+              <p class="mt-2 text-sm leading-relaxed text-eggshell/85">
+                C#, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Next.js, Vite, Node.js, Python, Supabase, Git.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-denim">Formación &amp; Experiencia</h3>
+              <p class="mt-2 text-sm leading-relaxed text-eggshell/85">
+                Estudiante de Ingeniería en Informática, gestión de proyectos web y e-commerce.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-blue/30 pt-5 sm:mt-7 sm:pt-6">
+            <span class="text-xs text-denim">Formato PDF · Actualizado</span>
+            <div class="flex flex-wrap gap-3">
+              <a href="/cv-franco-gimenez.pdf" download="cv-franco-gimenez.pdf"
+                class="inline-flex items-center gap-2 rounded-lg border border-denim bg-slate-blue px-5 py-2.5 text-sm font-semibold text-eggshell transition duration-200 hover:-translate-y-0.5 hover:bg-denim hover:text-ink active:scale-95">
+                Descargar CV (PDF)
+              </a>
+              <a href="/cv-franco-gimenez.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:border-denim hover:bg-slate-blue">
+                Ver en pestaña ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script type="module" src="/src/main.js"></script>
 </body>

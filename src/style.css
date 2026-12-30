@@ -6,25 +6,32 @@
   --color-slate-blue: #3E5C76;
   --color-denim: #748CAB;
   --color-eggshell: #F0EBD8;
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 @layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
   html {
     scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #3E5C76 #0D1321;
   }
 
-body {
+  body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.5;
-    min-height: 100vh;
+    min-height: 100dvh;
     color: var(--color-eggshell);
     background: linear-gradient(
       132deg,
@@ -50,55 +57,6 @@ body {
     color: inherit;
     text-decoration: none;
   }
-}
-
-@theme {
-  --color-ink: #0D1321;
-  --color-space: #1D2D44;
-  --color-slate-blue: #3E5C76;
-  --color-denim: #748CAB;
-  --color-eggshell: #F0EBD8;
-
-  --animate-fade-up: fade-up 0.7s ease-out both;
-
-  @keyframes zoom-scroll-entrada {
-  0% {
-    filter: blur(18px);
-    transform: scale(0.92) translateY(16px);
-    opacity: 0;
-  }
-  100% {
-    filter: blur(0);
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-}
-}
-
-.vista {
-  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
-}
-
-.vista-oculta {
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
-  visibility: hidden;
-  z-index: 0;
-}
-
-.vista-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-  visibility: visible;
-  z-index: 1;
-  animation: zoom-scroll-entrada 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #3E5C76 #0D1321;
 }
 
 html::-webkit-scrollbar {
@@ -127,5 +85,75 @@ html::-webkit-scrollbar-thumb:hover {
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+/* Base de secciones (funciona en mobile y navegadores sin scroll-timeline) */
+.section {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section .content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efecto scroll-snapping + zoom-scroll del demo */
+@keyframes zoom-scroll {
+  0% {
+    filter: blur(2.5rem);
+    transform: scale(0.7);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  46%,
+  54% {
+    filter: blur(0);
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  100% {
+    filter: blur(2rem);
+    transform: scale(1.4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (min-height: 620px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+
+    .section {
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      view-timeline-name: --section;
+      view-timeline-axis: block;
+    }
+
+    .section .content {
+      position: fixed;
+      inset: 0;
+      animation: zoom-scroll linear both;
+      animation-timeline: --section;
+      animation-range: cover 0% cover 100%;
+      will-change: transform, opacity, filter;
+    }
   }
 }
