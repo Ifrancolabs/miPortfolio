@@ -202,3 +202,17 @@ formContacto?.addEventListener('submit', async (e) => {
     btnEnviar.disabled = false
   }
 })
+
+// Animación de entrada suave en celular
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('en-vista')
+      }
+    })
+  },
+  { threshold: 0.12 }
+)
+
+secciones.forEach((sec) => revealObserver.observe(sec))
