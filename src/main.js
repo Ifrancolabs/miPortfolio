@@ -7,6 +7,7 @@ const gridProyectos = document.getElementById('grid-proyectos')
 // Marcar enlace activo en el nav según la sección visible
 const secciones = document.querySelectorAll('.section[id]')
 const linksNav = document.querySelectorAll('nav a[href^="#"]')
+const dotsLateral = document.querySelectorAll('.dot-link[data-dot]')
 
 function marcarNavActivo(idActivo) {
   linksNav.forEach((link) => {
@@ -22,7 +23,23 @@ function marcarNavActivo(idActivo) {
       link.removeAttribute('aria-current')
     }
   })
+  dotsLateral.forEach((dot) => {
+    const esActivo = dot.dataset.dot === idActivo
+    dot.classList.toggle('activo', esActivo)
+
+    if (esActivo) {
+      dot.setAttribute('aria-current', 'page')
+    } else {
+      dot.removeAttribute('aria-current')
+    }
+  })
 }
+
+dotsLateral.forEach((dot) => {
+  dot.addEventListener('click', () => {
+    if (dot.dataset.dot) marcarNavActivo(dot.dataset.dot)
+  })
+})
 
 const observer = new IntersectionObserver(
   (entries) => {

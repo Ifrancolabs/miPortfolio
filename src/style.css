@@ -211,3 +211,26 @@ html::-webkit-scrollbar-thumb:hover {
     transform: translateY(20px);
   }
 }
+
+/* Indicador lateral: visible solo en PC */
+.indicador-lateral {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .indicador-lateral {
+    display: flex;
+  }
+}
+
+.dot-link .dot-inner {
+  transform: scale(0);
+}
+
+.dot-link.activo {
+  border-color: var(--color-eggshell);
+}
+
+.dot-link.activo .dot-inner {
+  transform: scale(1);
+}
