@@ -91,7 +91,7 @@ function crearTarjetaRepo(repo) {
   const tags = document.createElement('div')
   tags.className = 'mt-3 flex flex-wrap gap-2 text-xs font-medium text-denim sm:mt-4'
   if (repo.language) tags.appendChild(crearBadge(repo.language))
-  ;(repo.topics || []).slice(0, 2).forEach((topic) => tags.appendChild(crearBadge(topic)))
+    ; (repo.topics || []).slice(0, 2).forEach((topic) => tags.appendChild(crearBadge(topic)))
 
   contenido.append(titulo, desc, tags)
 
@@ -102,8 +102,13 @@ function crearTarjetaRepo(repo) {
   linkRepo.href = repo.html_url
   linkRepo.target = '_blank'
   linkRepo.rel = 'noopener noreferrer'
-  linkRepo.className = 'text-denim transition hover:text-eggshell'
-  linkRepo.textContent = 'Código →'
+  linkRepo.className = 'inline-flex items-center gap-1 text-denim transition hover:text-eggshell'
+  linkRepo.innerHTML = `
+  <span>GitHub</span>
+  <svg class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+    <use href="/sprite.svg#icon-github"></use>
+  </svg>
+`
   acciones.appendChild(linkRepo)
 
   if (repo.homepage) {
@@ -111,8 +116,11 @@ function crearTarjetaRepo(repo) {
     linkDemo.href = repo.homepage
     linkDemo.target = '_blank'
     linkDemo.rel = 'noopener noreferrer'
-    linkDemo.className = 'text-eggshell transition hover:text-denim'
-    linkDemo.textContent = 'Demo ↗'
+    linkDemo.className = 'group inline-flex items-center gap-1 text-eggshell transition-colors duration-200 hover:text-emerald-400 active:text-emerald-400 focus-visible:text-emerald-400'
+    linkDemo.innerHTML = ` <span>Demo</span>
+    <svg class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+      <use href="/sprite.svg#icon-external"></use>
+    </svg>`
     acciones.appendChild(linkDemo)
   }
 
