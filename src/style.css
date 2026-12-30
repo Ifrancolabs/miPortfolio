@@ -14,6 +14,7 @@
       opacity: 0;
       transform: translateY(16px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -29,7 +30,7 @@
     background-color: var(--color-ink);
   }
 
-body {
+  body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.5;
     min-height: 100dvh;
@@ -47,14 +48,12 @@ body {
     height: 100lvh;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(
-      132deg,
-      var(--color-ink),
-      var(--color-space),
-      var(--color-slate-blue),
-      var(--color-space),
-      var(--color-ink)
-    );
+    background: linear-gradient(132deg,
+        var(--color-ink),
+        var(--color-space),
+        var(--color-slate-blue),
+        var(--color-space),
+        var(--color-ink));
     background-size: 400% 400%;
     animation: background-gradient 15s ease infinite;
   }
@@ -93,9 +92,11 @@ html::-webkit-scrollbar-thumb:hover {
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -118,36 +119,9 @@ html::-webkit-scrollbar-thumb:hover {
   justify-content: center;
 }
 
-/* Efecto scroll-snapping + zoom-scroll del demo */
-@keyframes zoom-scroll {
-  0% {
-    filter: blur(2.5rem);
-    transform: scale(0.7);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  46%,
-  54% {
-    filter: blur(0);
-    transform: scale(1);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  100% {
-    filter: blur(2rem);
-    transform: scale(1.4);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
+/* Efecto scroll-snapping + zoom-scroll SOLO en PC con mouse */
 @supports (animation-timeline: view()) {
-  @media (min-width: 768px) and (min-height: 620px) {
+  @media (min-width: 768px) and (min-height: 650px) and (hover: hover) and (pointer: fine) {
     html {
       scroll-snap-type: y mandatory;
     }
@@ -171,40 +145,39 @@ html::-webkit-scrollbar-thumb:hover {
   }
 }
 
-/* Mejoras de scroll exclusivas para celular */
-@media (max-width: 767px) {
+/* Celular y pantallas táctiles: scroll 100% libre, sin snap */
+@media (max-width: 767px),
+(pointer: coarse) {
   html {
+    scroll-snap-type: none;
     scroll-padding-top: 4.5rem;
-    overscroll-behavior-y: none;
-    /* Opcional: snap suave que no traba secciones largas */
-    scroll-snap-type: y proximity;
   }
 
   .section {
     min-height: auto;
+    height: auto;
     padding-block: 3.5rem;
-    scroll-snap-align: start;
+    scroll-snap-align: none;
   }
 
-  /* Solo el inicio ocupa toda la pantalla */
   #vista-inicio {
     min-height: 100dvh;
     padding-block: 0;
   }
 
-  /* Aire extra al final para que respire la tarjeta Social de Contacto */
   #vista-contacto {
     padding-bottom: 5rem;
   }
 
-/* Transición suave de entrada por scroll en mobile */
+  /* Aparición suave al bajar, sin trabar el dedo */
   .section:not(#vista-inicio) .content {
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    position: static;
+    animation: none;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
   }
 
   .section:not(#vista-inicio):not(.en-vista) .content {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translateY(20px);
   }
 }
