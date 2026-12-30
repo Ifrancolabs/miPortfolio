@@ -1,193 +1,184 @@
 import './style.css'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
 
-AOS.init({
-  duration: 600,
-  easing: 'ease-out',
-  once: true,
-})
+const GITHUB_USER = 'Ifrancolabs'
+const DESTACADOS = ['pescarproyectos', 'sistemadegestion', 'marketingencriollo']
 
-const vistaInicio = document.getElementById('vista-inicio');
-const vistaSobreMi = document.getElementById('vista-sobre-mi');
-const vistaProyectos = document.getElementById('vista-proyectos');
-const vistaCv = document.getElementById('vista-cv');
+const VISTAS_CONFIG = [
+  { id: 'inicio', elId: 'vista-inicio', btnId: 'btn-inicio', ratio: 0, umbral: 0 },
+  { id: 'sobre-mi', elId: 'vista-sobre-mi', btnId: 'btn-sobre-mi', ratio: 0.32, umbral: 0.16 },
+  { id: 'proyectos', elId: 'vista-proyectos', btnId: 'btn-proyectos', ratio: 0.64, umbral: 0.46 },
+  { id: 'cv', elId: 'vista-cv', btnId: 'btn-cv', ratio: 1, umbral: 0.72 },
+]
 
-const vistasLista = [vistaInicio, vistaSobreMi, vistaProyectos, vistaCv].filter(Boolean);
-const scrollTrack = document.getElementById('scroll-track');
+const vistas = VISTAS_CONFIG.map((cfg) => ({
+  ...cfg,
+  el: document.getElementById(cfg.elId),
+  btn: document.getElementById(cfg.btnId),
+}))
 
-const btnInicio = document.getElementById('btn-inicio');
-const btnSobreMi = document.getElementById('btn-sobre-mi');
-const btnProyectos = document.getElementById('btn-proyectos');
-const btnCv = document.getElementById('btn-cv');
+const scrollTrack = document.getElementById('scroll-track')
+const gridProyectos = document.getElementById('grid-proyectos')
 
-let vistaForzada = null; // 'inicio' | 'sobre-mi' | 'proyectos' | 'cv' | null
+let vistaActiva = null
+let vistaForzada = null
+let timerForzada = null
+let maxScrollCache = 0
 
 function sincronizarAlturaScroll() {
-  if (!scrollTrack) return;
-  scrollTrack.style.height = `${vistasLista.length * window.innerHeight}px`;
+  const vh = window.innerHeight
+  if (scrollTrack) {
+    scrollTrack.style.height = `${vistas.length * vh}px`
+  }
+  maxScrollCache = Math.max(1, document.documentElement.scrollHeight - vh)
 }
 
-function getDestinoScroll(nombre) {
-  const vh = window.innerHeight;
-  const indices = {
-    inicio: 0,
-    'sobre-mi': 1,
-    proyectos: 2,
-    cv: 3,
-  };
-  const idx = indices[nombre] ?? 0;
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
-  return Math.min(maxScroll, idx * vh * 0.85);
+function marcarNavActivo(nombre) {
+  vistas.forEach(({ id, btn }) => {
+    if (!btn) return
+    const activa = id === nombre
+    btn.classList.toggle('text-eggshell', activa)
+    if (activa) {
+      btn.setAttribute('aria-current', 'page')
+    } else {
+      btn.removeAttribute('aria-current')
+    }
+  })
 }
 
-function aplicarEstadoVista(activa) {
-  const vistas = {
-    inicio: vistaInicio,
-    'sobre-mi': vistaSobreMi,
-    proyectos: vistaProyectos,
-    cv: vistaCv,
-  };
+function aplicarEstadoVista(nombre) {
+  if (vistaActiva === nombre) return
+  vistaActiva = nombre
 
-  Object.entries(vistas).forEach(([nombre, el]) => {
-    if (!el) return;
-    const esActiva = nombre === activa;
-    el.classList.toggle('vista-visible', esActiva);
-    el.classList.toggle('vista-oculta', !esActiva);
-  });
+  vistas.forEach(({ id, el }) => {
+    if (!el) return
+    const esActiva = id === nombre
+    el.classList.toggle('vista-visible', esActiva)
+    el.classList.toggle('vista-oculta', !esActiva)
+
+    if (esActiva) {
+      el.style.animation = 'none'
+      void el.offsetWidth
+      el.style.animation = ''
+    }
+  })
+
+  marcarNavActivo(nombre)
+}
+
+function resolverVistaPorScroll() {
+  const progreso = window.scrollY / maxScrollCache
+  for (let i = vistas.length - 1; i >= 0; i--) {
+    if (progreso >= vistas[i].umbral) {
+      return vistas[i].id
+    }
+  }
+  return 'inicio'
 }
 
 function actualizarVistas() {
-  if (vistaForzada) return;
+  if (vistaForzada) return
+  aplicarEstadoVista(resolverVistaPorScroll())
+}
 
-  const y = window.scrollY;
-  const vh = window.innerHeight;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-  const progreso = y / maxScroll;
-
-  if (progreso >= 0.78) {
-    aplicarEstadoVista('cv');
-  } else if (progreso >= 0.48) {
-    aplicarEstadoVista('proyectos');
-  } else if (progreso >= 0.18) {
-    aplicarEstadoVista('sobre-mi');
-  } else {
-    aplicarEstadoVista('inicio');
-  }
+function liberarVistaForzada() {
+  window.clearTimeout(timerForzada)
+  vistaForzada = null
+  actualizarVistas()
 }
 
 function irAVista(nombre) {
-  vistaForzada = nombre;
-  aplicarEstadoVista(nombre);
-  window.scrollTo({ top: getDestinoScroll(nombre), behavior: 'smooth' });
+  const cfg = vistas.find((v) => v.id === nombre)
+  if (!cfg) return
 
-  window.setTimeout(() => {
-    vistaForzada = null;
-  }, 650);
+  vistaForzada = nombre
+  aplicarEstadoVista(nombre)
+
+  const destino = Math.min(maxScrollCache, maxScrollCache * cfg.ratio)
+  window.scrollTo({ top: destino, behavior: 'smooth' })
+
+  window.clearTimeout(timerForzada)
+  timerForzada = window.setTimeout(liberarVistaForzada, 850)
 }
 
-sincronizarAlturaScroll();
-window.addEventListener('resize', () => {
-  sincronizarAlturaScroll();
-  actualizarVistas();
-}, { passive: true });
-
-window.addEventListener('scroll', actualizarVistas, { passive: true });
-actualizarVistas();
-
-// Navegación desde el nav
-btnInicio?.addEventListener('click', (e) => {
-  e.preventDefault();
-  irAVista('inicio');
-});
-
-btnSobreMi?.addEventListener('click', (e) => {
-  e.preventDefault();
-  irAVista('sobre-mi');
-});
-
-btnProyectos?.addEventListener('click', (e) => {
-  e.preventDefault();
-  irAVista('proyectos');
-});
-
-btnCv?.addEventListener('click', (e) => {
-  e.preventDefault();
-  irAVista('cv');
-});
-
-// Carga de proyectos desde GitHub
-const GITHUB_USER = 'Ifrancolabs';
-const DESTACADOS = ['pescarproyectos', 'sistemadegestion', 'marketingencriollo'];
-const gridProyectos = document.getElementById('grid-proyectos');
+function crearBadge(texto) {
+  const span = document.createElement('span')
+  span.className = 'rounded-md border border-slate-blue/30 bg-ink/80 px-2 py-1'
+  span.textContent = texto
+  return span
+}
 
 function crearTarjetaRepo(repo) {
-  const article = document.createElement('article');
+  const article = document.createElement('article')
   article.className =
-    'flex flex-col justify-between rounded-xl border border-slate-blue/40 bg-space/70 p-5 text-left backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-denim hover:shadow-lg hover:shadow-denim/15';
+    'flex flex-col justify-between rounded-xl border border-slate-blue/40 bg-space/70 p-5 text-left backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:border-denim hover:shadow-lg hover:shadow-denim/15'
 
-  const lenguajeBadge = repo.language
-    ? `<span class="rounded-md border border-slate-blue/30 bg-ink/80 px-2 py-1">${repo.language}</span>`
-    : '';
+  const contenido = document.createElement('div')
 
-  const topicsBadges = (repo.topics || [])
-    .slice(0, 2)
-    .map(
-      (t) =>
-        `<span class="rounded-md border border-slate-blue/30 bg-ink/80 px-2 py-1">${t}</span>`
-    )
-    .join('');
+  const titulo = document.createElement('h3')
+  titulo.className = 'text-lg font-bold text-eggshell'
+  titulo.textContent = repo.name
 
-  const demoLink = repo.homepage
-    ? `<a href="${repo.homepage}" target="_blank" rel="noopener noreferrer" class="text-eggshell transition hover:text-denim">Demo ↗</a>`
-    : '';
+  const desc = document.createElement('p')
+  desc.className = 'mt-2 line-clamp-3 text-sm leading-relaxed text-eggshell/75'
+  desc.textContent = repo.description || 'Repositorio sin descripción todavía.'
 
-  article.innerHTML = `
-    <div>
-      <h3 class="text-lg font-bold text-eggshell">${repo.name}</h3>
-      <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-eggshell/75">
-        ${repo.description || 'Repositorio sin descripción todavía.'}
-      </p>
-      <div class="mt-4 flex flex-wrap gap-2 text-xs font-medium text-denim">
-        ${lenguajeBadge}
-        ${topicsBadges}
-      </div>
-    </div>
-    <div class="mt-5 flex gap-4 text-sm font-medium">
-      <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="text-denim transition hover:text-eggshell">
-        Código →
-      </a>
-      ${demoLink}
-    </div>
-  `;
+  const tags = document.createElement('div')
+  tags.className = 'mt-4 flex flex-wrap gap-2 text-xs font-medium text-denim'
+  if (repo.language) tags.appendChild(crearBadge(repo.language))
+  ;(repo.topics || []).slice(0, 2).forEach((topic) => tags.appendChild(crearBadge(topic)))
 
-  return article;
+  contenido.append(titulo, desc, tags)
+
+  const acciones = document.createElement('div')
+  acciones.className = 'mt-5 flex gap-4 text-sm font-medium'
+
+  const linkRepo = document.createElement('a')
+  linkRepo.href = repo.html_url
+  linkRepo.target = '_blank'
+  linkRepo.rel = 'noopener noreferrer'
+  linkRepo.className = 'text-denim transition hover:text-eggshell'
+  linkRepo.textContent = 'Código →'
+  acciones.appendChild(linkRepo)
+
+  if (repo.homepage) {
+    const linkDemo = document.createElement('a')
+    linkDemo.href = repo.homepage
+    linkDemo.target = '_blank'
+    linkDemo.rel = 'noopener noreferrer'
+    linkDemo.className = 'text-eggshell transition hover:text-denim'
+    linkDemo.textContent = 'Demo ↗'
+    acciones.appendChild(linkDemo)
+  }
+
+  article.append(contenido, acciones)
+  return article
 }
 
 async function cargarProyectosGitHub() {
-  if (!gridProyectos) return;
+  if (!gridProyectos) return
 
   try {
     const res = await fetch(
       `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`
-    );
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    )
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
-    const repos = await res.json();
+    const repos = await res.json()
     const propios = repos
       .filter((r) => !r.fork && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
       .sort((a, b) => {
-        const idxA = DESTACADOS.indexOf(a.name.toLowerCase());
-        const idxB = DESTACADOS.indexOf(b.name.toLowerCase());
-        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-        if (idxA !== -1) return -1;
-        if (idxB !== -1) return 1;
-        return 0;
+        const idxA = DESTACADOS.indexOf(a.name.toLowerCase())
+        const idxB = DESTACADOS.indexOf(b.name.toLowerCase())
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB
+        if (idxA !== -1) return -1
+        if (idxB !== -1) return 1
+        return 0
       })
-      .slice(0, 6);
+      .slice(0, 6)
 
-    gridProyectos.innerHTML = '';
-    propios.forEach((repo) => gridProyectos.appendChild(crearTarjetaRepo(repo)));
+    const fragment = document.createDocumentFragment()
+    propios.forEach((repo) => fragment.appendChild(crearTarjetaRepo(repo)))
+    gridProyectos.replaceChildren(fragment)
   } catch {
     gridProyectos.innerHTML = `
       <p class="col-span-full text-center text-sm text-eggshell/75">
@@ -196,8 +187,33 @@ async function cargarProyectosGitHub() {
           Ver en GitHub
         </a>
       </p>
-    `;
+    `
   }
 }
 
-cargarProyectosGitHub();
+// Eventos
+vistas.forEach(({ id, btn }) => {
+  btn?.addEventListener('click', (e) => {
+    e.preventDefault()
+    irAVista(id)
+  })
+})
+
+window.addEventListener(
+  'resize',
+  () => {
+    sincronizarAlturaScroll()
+    actualizarVistas()
+  },
+  { passive: true }
+)
+
+window.addEventListener('scroll', actualizarVistas, { passive: true })
+window.addEventListener('scrollend', () => {
+  if (vistaForzada) liberarVistaForzada()
+}, { passive: true })
+
+// Inicialización
+sincronizarAlturaScroll()
+actualizarVistas()
+cargarProyectosGitHub()

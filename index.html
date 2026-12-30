@@ -8,7 +8,7 @@
   <link href="/src/style.css" rel="stylesheet">
 </head>
 
-<body class="bg-ink text-eggshell">
+<body class="bg-ink text-eggshell" animate()>
   <!-- Navegación -->
   <nav class="sticky top-0 z-50 border-b border-slate-blue/30 bg-ink/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
@@ -16,8 +16,9 @@
         /Ifrancolabs/<span class="text-denim">.</span>
       </a>
       <div class="flex gap-6 text-sm font-medium text-denim">
-        <a href="#vista-proyectos" class="transition hover:text-eggshell" id="btn-proyectos">Proyectos</a>
         <a href="#vista-sobre-mi" class="transition hover:text-eggshell" id="btn-sobre-mi">Sobre mí</a>
+        <a href="#vista-proyectos" class="transition hover:text-eggshell" id="btn-proyectos">Proyectos</a>
+        <a href="#vista-contacto" class="transition hover:text-eggshell" id="btn-contacto">Contacto</a>
         <a href="#vista-cv" class="transition hover:text-eggshell" id="btn-cv">CV</a>
       </div>
     </div>
@@ -59,7 +60,7 @@
       </a>
 
       <!-- Instagram -->
-      <a href="https://www.instagram.com/frankogd_/" target="_blank" rel="noopener noreferrer" title="solo wachas"
+      <a href="https://www.instagram.com/frankogd_/" target="_blank" rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-lg border border-slate-blue bg-space px-4 py-2.5 text-sm font-medium text-eggshell transition duration-200 hover:-translate-y-0.5 hover:border-denim hover:bg-slate-blue hover:shadow-lg hover:shadow-denim/20 active:scale-95">
         <svg class="h-5 w-5 fill-current" aria-hidden="true">
           <use href="/sprite.svg#icon-instagram"></use>
@@ -117,7 +118,7 @@
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-denim">Formación &amp; Experiencia</h3>
           <p class="mt-2 text-sm leading-relaxed text-eggshell/85">
-            Estudiante de Ingeniería en Informática, gestión de proyectos web y e-commerce.
+            Estudiante de Ingeniería en Informática (UNAJ), capacitación en Fundación Pescar y gestión de proyectos web y e-commerce.
           </p>
         </div>
       </div>
@@ -139,7 +140,10 @@
   </section>
 
 
-  <div class="h-[300vh]"></div>
+  <!-- Track controlado por main.js -->
+  <div id="scroll-track"></div>
+
   <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>
