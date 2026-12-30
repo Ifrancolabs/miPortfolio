@@ -184,16 +184,14 @@ html::-webkit-scrollbar-thumb:hover {
     padding-bottom: 5rem;
   }
 
-  /* Transición suave de entrada por scroll en mobile */
+/* Transición suave de entrada por scroll en mobile */
   .section:not(#vista-inicio) .content {
-    opacity: 0;
-    transform: translateY(24px) scale(0.98);
     transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .section.en-vista .content {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  .section:not(#vista-inicio):not(.en-vista) .content {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
   }
 }
