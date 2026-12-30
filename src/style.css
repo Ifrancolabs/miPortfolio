@@ -234,3 +234,9 @@ html::-webkit-scrollbar-thumb:hover {
 .dot-link.activo .dot-inner {
   transform: scale(1);
 }
+
+@media (min-width: 1024px) and (min-height: 760px) and (hover: hover) and (pointer: fine) {
+  html {
+    font-size: 150%;
+  }
+}
