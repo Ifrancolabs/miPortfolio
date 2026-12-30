@@ -5,29 +5,49 @@ const DESTACADOS = ['pescarproyectos', 'sistemadegestion', 'lector-facturas']
 const gridProyectos = document.getElementById('grid-proyectos')
 
 // Marcar enlace activo en el nav según la sección visible
-const secciones = document.querySelectorAll('main .section[id]')
-const linksNav = document.querySelectorAll('nav a[data-nav]')
+const secciones = document.querySelectorAll('.section[id]')
+const linksNav = document.querySelectorAll('nav a[href^="#"]')
+
+function marcarNavActivo(idActivo) {
+  linksNav.forEach((link) => {
+    const destino = link.dataset.nav || link.getAttribute('href')?.slice(1)
+    const esActivo = destino === idActivo
+
+    link.classList.toggle('text-eggshell', esActivo)
+    link.classList.toggle('font-semibold', esActivo)
+    link.classList.toggle('text-denim', !esActivo)
+
+    if (esActivo) {
+      link.setAttribute('aria-current', 'page')
+    } else {
+      link.removeAttribute('aria-current')
+    }
+  })
+}
 
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return
-      const idActivo = entry.target.id
-      linksNav.forEach((link) => {
-        const esActivo = link.dataset.nav === idActivo
-        link.classList.toggle('text-eggshell', esActivo)
-        if (esActivo) {
-          link.setAttribute('aria-current', 'page')
-        } else {
-          link.removeAttribute('aria-current')
-        }
-      })
+      if (entry.isIntersecting) {
+        marcarNavActivo(entry.target.id)
+      }
     })
   },
-  { threshold: 0.55 }
+  {
+    rootMargin: '-40% 0px -40% 0px',
+    threshold: 0,
+  }
 )
 
 secciones.forEach((sec) => observer.observe(sec))
+
+// Marca el botón al instante al hacer clic en el menú
+linksNav.forEach((link) => {
+  link.addEventListener('click', () => {
+    const destino = link.dataset.nav || link.getAttribute('href')?.slice(1)
+    if (destino) marcarNavActivo(destino)
+  })
+})
 
 // Carga de proyectos desde GitHub (máximo 3)
 function crearBadge(texto) {
@@ -122,3 +142,64 @@ async function cargarProyectosGitHub() {
 }
 
 cargarProyectosGitHub()
+
+// Sección Contacto: contador, copiar email y envío
+const EMAIL_CONTACTO = 'gimenezfranco0210@gmail.com'
+const inputMensaje = document.getElementById('contacto-mensaje')
+const contadorMensaje = document.getElementById('contador-mensaje')
+const btnCopiarEmail = document.getElementById('btn-copiar-email')
+const iconoCopiarUse = document.getElementById('icono-copiar-use')
+const formContacto = document.getElementById('form-contacto')
+const btnEnviar = document.getElementById('btn-enviar-contacto')
+const estadoContacto = document.getElementById('estado-contacto')
+
+inputMensaje?.addEventListener('input', () => {
+  if (contadorMensaje) {
+    contadorMensaje.textContent = String(inputMensaje.value.length)
+  }
+})
+
+btnCopiarEmail?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL_CONTACTO)
+    iconoCopiarUse?.setAttribute('href', '/sprite.svg#icon-check')
+    btnCopiarEmail.classList.add('border-emerald-400', 'text-emerald-400')
+
+    window.setTimeout(() => {
+      iconoCopiarUse?.setAttribute('href', '/sprite.svg#icon-copy')
+      btnCopiarEmail.classList.remove('border-emerald-400', 'text-emerald-400')
+    }, 1500)
+  } catch {
+    window.location.href = `mailto:${EMAIL_CONTACTO}`
+  }
+})
+
+formContacto?.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  if (!btnEnviar || !estadoContacto) return
+
+  const datos = new FormData(formContacto)
+  btnEnviar.disabled = true
+  estadoContacto.className = 'text-center text-xs font-medium text-denim'
+  estadoContacto.textContent = 'Enviando mensaje...'
+
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${EMAIL_CONTACTO}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: datos,
+    })
+
+    if (!res.ok) throw new Error('Error al enviar')
+
+    formContacto.reset()
+    if (contadorMensaje) contadorMensaje.textContent = '0'
+    estadoContacto.className = 'text-center text-xs font-medium text-emerald-400'
+    estadoContacto.textContent = '¡Mensaje enviado! Te respondo pronto.'
+  } catch {
+    estadoContacto.className = 'text-center text-xs font-medium text-rose-400'
+    estadoContacto.textContent = 'No se pudo enviar. Podés copiar mi email a la derecha.'
+  } finally {
+    btnEnviar.disabled = false
+  }
+})
