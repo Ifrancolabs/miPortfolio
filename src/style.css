@@ -21,12 +21,22 @@
     scroll-behavior: smooth;
   }
 
-  body {
+body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.5;
     min-height: 100vh;
-    background-color: var(--color-ink);
     color: var(--color-eggshell);
+    background: linear-gradient(
+      132deg,
+      var(--color-ink),
+      var(--color-space),
+      var(--color-slate-blue),
+      var(--color-space),
+      var(--color-ink)
+    );
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    animation: background-gradient 15s ease infinite;
   }
 
   img,
@@ -106,4 +116,16 @@ html::-webkit-scrollbar-thumb {
 
 html::-webkit-scrollbar-thumb:hover {
   background: #748CAB;
+}
+
+@keyframes background-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
