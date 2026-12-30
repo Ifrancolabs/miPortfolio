@@ -12,11 +12,12 @@
   <!-- Navegación -->
   <nav class="fixed inset-x-0 top-0 z-50 border-b border-slate-blue/30 bg-ink/80 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-      <a href="#vista-inicio" class="text-lg font-bold tracking-tight text-eggshell inline-flex items-center gap-1" data-nav="vista-inicio" id="btn-inicio">
-        <svg class="h-5 w-5 text-denim" aria-hidden="true">
+      <a href="#vista-inicio" id="btn-inicio" data-nav="vista-inicio"
+        class="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-eggshell transition-colors hover:text-eggshell">
+        <svg class="h-5 w-5 shrink-0 text-denim" aria-hidden="true">
           <use href="/sprite.svg#icon-terminal-box"></use>
         </svg>
-        Ifrancolabs<span class="text-denim">.</span>
+        <span>Ifrancolabs<span class="text-denim">.</span></span>
       </a>
       <div class="flex gap-6 text-sm font-medium text-denim">
         <a href="#vista-sobre-mi" class="transition hover:text-eggshell" data-nav="vista-sobre-mi">Sobre mí</a>
@@ -77,141 +78,163 @@
     </section>
 
     <!-- Vista Sobre mí -->
-<section id="vista-sobre-mi" class="section">
-  <div class="content mx-auto max-w-5xl px-6 pt-20 pb-6">
-    <!-- Título estilo código -->
-    <div class="text-center">
-      <h2 class="flex items-center justify-center gap-3 text-3xl font-extrabold tracking-tight text-eggshell sm:text-5xl">
-        <span class="font-mono text-2xl font-normal text-denim sm:text-3xl">&lt;</span>
-        SOBRE MÍ
-        <span class="font-mono text-2xl font-normal text-denim sm:text-3xl">/&gt;</span>
-      </h2>
-      <div class="mx-auto mt-2 h-0.5 w-12 rounded-full bg-denim/70"></div>
-    </div>
-
-    <!-- Layout 2 columnas -->
-    <div class="mt-6 grid w-full gap-4 text-left lg:grid-cols-12">
-      <!-- Columna izquierda: Ventana tipo terminal -->
-      <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-blue/40 bg-ink/75 backdrop-blur-md lg:col-span-7">
-        <!-- Barra superior de terminal -->
-        <div class="flex items-center justify-between border-b border-slate-blue/30 bg-space/60 px-4 py-2.5">
-          <div class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="h-2.5 w-2.5 rounded-full bg-rose-400/75"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/75"></span>
-          </div>
-          <span class="inline-flex items-center gap-1.5 font-mono text-xs text-denim">
-            <svg class="h-3.5 w-3.5" aria-hidden="true">
-              <use href="/sprite.svg#icon-terminal"></use>
-            </svg>
-            franco@ifrancolabs:~/sobre-mi
-          </span>
-          <span class="w-10"></span>
+    <section id="vista-sobre-mi" class="section">
+      <div class="content mx-auto max-w-5xl px-6 pt-20 pb-6">
+        <!-- Título estilo código -->
+        <div class="text-center">
+          <h2
+            class="flex items-center justify-center gap-3 text-3xl font-extrabold tracking-tight text-eggshell sm:text-5xl">
+            <span class="font-mono text-2xl font-normal text-denim sm:text-3xl">&lt;</span>
+            SOBRE MÍ
+            <span class="font-mono text-2xl font-normal text-denim sm:text-3xl">/&gt;</span>
+          </h2>
+          <div class="mx-auto mt-2 h-0.5 w-12 rounded-full bg-denim/70"></div>
         </div>
 
-        <!-- Cuerpo de la terminal -->
-        <div class="p-5 sm:p-6">
-          <p class="font-mono text-xs text-denim">
-            <span class="text-emerald-400">$</span> cat perfil.md
-          </p>
+        <!-- Layout 2 columnas -->
+        <div class="mt-6 grid w-full gap-4 text-left lg:grid-cols-12">
+          <!-- Columna izquierda: Ventana tipo terminal -->
+          <div
+            class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-blue/40 bg-ink/75 backdrop-blur-md lg:col-span-7">
+            <!-- Barra superior de terminal -->
+            <div class="flex items-center justify-between border-b border-slate-blue/30 bg-space/60 px-4 py-2.5">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-400/75"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/75"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/75"></span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs text-denim">
+                <svg class="h-3.5 w-3.5" aria-hidden="true">
+                  <use href="/sprite.svg#icon-terminal"></use>
+                </svg>
+                franco@ifrancolabs:~/sobre-mi
+              </span>
+              <span class="w-10"></span>
+            </div>
 
-          <p class="mt-3 text-sm leading-relaxed text-eggshell/85 sm:text-base">
-            Estudiante de <span class="font-semibold text-eggshell">Ingeniería en Informática</span>, con experiencia práctica en proyectos digitales. Me caracterizo por ser resolutivo, autodidacta y orientado a resultados. Busco un entorno dinámico donde pueda seguir creciendo técnicamente y sumar valor desde el primer día.
-          </p>
+            <!-- Cuerpo de la terminal -->
+            <div class="p-5 sm:p-6">
+              <p class="font-mono text-xs text-denim">
+                <span class="text-emerald-400">$</span> cat perfil.md
+              </p>
 
-          <!-- Pilares rápidos con íconos -->
-          <div class="mt-5 grid gap-2.5 sm:grid-cols-2">
-            <div class="flex items-start gap-3 rounded-xl border border-slate-blue/30 bg-space/50 p-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-denim" aria-hidden="true">
-                <use href="/sprite.svg#icon-laptop"></use>
-              </svg>
-                <div>
-                  <h3 class="font-mono text-xs font-bold text-eggshell">Desarrollo Web</h3>
-                  <p class="mt-0.5 text-xs text-eggshell/70">Interfaces rápidas, limpias y responsive.</p>
+              <p class="mt-3 text-sm leading-relaxed text-eggshell/85 sm:text-base">
+                Estudiante de <span class="font-semibold text-eggshell">Ingeniería en Informática</span>, con
+                experiencia práctica en proyectos digitales. Me caracterizo por ser resolutivo, autodidacta y orientado
+                a resultados. Busco un entorno dinámico donde pueda seguir creciendo técnicamente y sumar valor desde el
+                primer día.
+              </p>
+
+              <!-- Pilares rápidos con íconos -->
+              <div class="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <div class="flex items-start gap-3 rounded-xl border border-slate-blue/30 bg-space/50 p-3">
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-denim" aria-hidden="true">
+                    <use href="/sprite.svg#icon-laptop"></use>
+                  </svg>
+                  <div>
+                    <h3 class="font-mono text-xs font-bold text-eggshell">Desarrollo Web</h3>
+                    <p class="mt-0.5 text-xs text-eggshell/70">Interfaces rápidas, limpias y responsive.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 rounded-xl border border-slate-blue/30 bg-space/50 p-3">
+                  <svg class="mt-0.5 h-5 w-5 shrink-0 text-denim" aria-hidden="true">
+                    <use href="/sprite.svg#icon-cpu"></use>
+                  </svg>
+                  <div>
+                    <h3 class="font-mono text-xs font-bold text-eggshell">Ing. en Informática</h3>
+                    <p class="mt-0.5 text-xs text-eggshell/70">Base sólida en lógica, sistemas y código.</p>
+                  </div>
                 </div>
               </div>
+            </div>
 
-            <div class="flex items-start gap-3 rounded-xl border border-slate-blue/30 bg-space/50 p-3">
-              <svg class="mt-0.5 h-5 w-5 shrink-0 text-denim" aria-hidden="true">
-                <use href="/sprite.svg#icon-cpu"></use>
-              </svg>
-              <div>
-                <h3 class="font-mono text-xs font-bold text-eggshell">Ing. en Informática</h3>
-                <p class="mt-0.5 text-xs text-eggshell/70">Base sólida en lógica, sistemas y código.</p>
+            <!-- Barra de estado inferior tipo VS Code -->
+            <div
+              class="flex items-center justify-between border-t border-slate-blue/30 bg-space/40 px-4 py-2 font-mono text-[11px] text-denim">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-3.5 w-3.5" aria-hidden="true">
+                  <use href="/sprite.svg#icon-git-branch"></use>
+                </svg>
+                main
+              </span>
+              <span>Buenos Aires · AR</span>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Stack y lenguajes -->
+          <div class="flex flex-col justify-between gap-3 lg:col-span-5">
+            <!-- Lenguajes -->
+            <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
+              <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
+                <svg class="h-4 w-4 shrink-0" aria-hidden="true">
+                  <use href="/sprite.svg#icon-code"></use>
+                </svg>
+                Lenguajes
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">JavaScript</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">TypeScript</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">C#</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Python</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">HTML5</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">CSS3</span>
+              </div>
+            </div>
+
+            <!-- Frameworks y entorno -->
+            <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
+              <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
+                <svg class="h-4 w-4 shrink-0" aria-hidden="true">
+                  <use href="/sprite.svg#icon-brackets"></use>
+                </svg>
+                Frameworks &amp; UI
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Tailwind
+                  CSS</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Next.js</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Vite</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Node.js</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">React</span>
+
+              </div>
+            </div>
+
+            <!-- Datos y herramientas -->
+            <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
+              <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
+                <svg class="h-4 w-4 shrink-0" aria-hidden="true">
+                  <use href="/sprite.svg#icon-database"></use>
+                </svg>
+                Datos &amp; Herramientas
+              </h3>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Supabase</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Git</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">GitHub</span>
+                <span
+                  class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Vercel</span>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- Barra de estado inferior tipo VS Code -->
-        <div class="flex items-center justify-between border-t border-slate-blue/30 bg-space/40 px-4 py-2 font-mono text-[11px] text-denim">
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="h-3.5 w-3.5" aria-hidden="true">
-              <use href="/sprite.svg#icon-git-branch"></use>
-            </svg>
-            main
-          </span>
-          <span>Buenos Aires · AR</span>
-        </div>
       </div>
-
-      <!-- Columna derecha: Stack y lenguajes -->
-      <div class="flex flex-col justify-between gap-3 lg:col-span-5">
-        <!-- Lenguajes -->
-        <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
-          <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
-            <svg class="h-4 w-4 shrink-0" aria-hidden="true">
-              <use href="/sprite.svg#icon-code"></use>
-            </svg>
-            Lenguajes
-          </h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">JavaScript</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">TypeScript</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">C#</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Python</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">HTML5</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">CSS3</span>
-          </div>
-        </div>
-
-        <!-- Frameworks y entorno -->
-        <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
-          <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
-            <svg class="h-4 w-4 shrink-0" aria-hidden="true">
-              <use href="/sprite.svg#icon-brackets"></use>
-            </svg>
-            Frameworks &amp; UI
-          </h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Tailwind CSS</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Next.js</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Vite</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Node.js</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">React</span>
-
-          </div>
-        </div>
-
-        <!-- Datos y herramientas -->
-        <div class="rounded-2xl border border-slate-blue/40 bg-ink/75 p-4 backdrop-blur-md">
-          <h3 class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-denim">
-            <svg class="h-4 w-4 shrink-0" aria-hidden="true">
-              <use href="/sprite.svg#icon-database"></use>
-            </svg>
-            Datos &amp; Herramientas
-          </h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Supabase</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Git</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">GitHub</span>
-            <span class="rounded-md border border-slate-blue/40 bg-space/70 px-2.5 py-1 font-mono text-xs text-eggshell/90 transition hover:border-denim">Vercel</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
     <!-- Vista Proyectos -->
     <section id="vista-proyectos" class="section">

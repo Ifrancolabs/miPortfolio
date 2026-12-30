@@ -14,7 +14,6 @@ function marcarNavActivo(idActivo) {
     const esActivo = destino === idActivo
 
     link.classList.toggle('text-eggshell', esActivo)
-    link.classList.toggle('font-semibold', esActivo)
     link.classList.toggle('text-denim', !esActivo)
 
     if (esActivo) {
